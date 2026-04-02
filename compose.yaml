@@ -1,0 +1,12 @@
+services:
+  frame_extractor:
+    build:
+      context: .
+    environment:
+      INPUT_DIR: /data/input
+      OUTPUT_DIR: /data/output
+      FRAME_INTERVAL: ${FRAME_INTERVAL:-300}
+      VIDEO_EXTENSIONS: ${VIDEO_EXTENSIONS:-}
+    volumes:
+      - ${HOST_INPUT_DIR:-./input_videos}:/data/input:ro
+      - ${HOST_OUTPUT_DIR:-./output_images}:/data/output
